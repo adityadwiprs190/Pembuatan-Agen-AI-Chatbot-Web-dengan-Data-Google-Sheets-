@@ -1,0 +1,159 @@
+{
+  "name": "Pembuatan Agen AI Chatbot Web dengan Data Google Sheets dan n8n Self-Host_aditya dwi prasetyo",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        -80,
+        -16
+      ],
+      "id": "0e63af98-19e4-4cd1-a2ae-2f98645fa36a",
+      "name": "When chat message received",
+      "webhookId": "37256acd-16ec-4b57-8bd8-027fabe9f098"
+    },
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "Kamu adalah AI Assistant resmi dari NF Academy, sebuah lembaga pelatihan komputer yang menyediakan berbagai kursus di bidang teknologi informasi seperti pemrograman, data science, networking, desain, dan digital marketing",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        128,
+        -16
+      ],
+      "id": "e6009711-bafb-4a6b-97fc-ffeb04163820",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": "openai/gpt-oss-20b",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGroq",
+      "typeVersion": 1,
+      "position": [
+        0,
+        192
+      ],
+      "id": "b47d4696-4763-4323-b4c4-495f5eaa6c3d",
+      "name": "Groq Chat Model",
+      "credentials": {
+        "groqApi": {
+          "id": "BBlPxASydiC1i34p",
+          "name": "Groq account 2"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        144,
+        192
+      ],
+      "id": "4e80bc1b-a0c1-4db0-9112-ff3a8ce979e3",
+      "name": "Simple Memory"
+    },
+    {
+      "parameters": {
+        "documentId": {
+          "__rl": true,
+          "value": "1fDalRFCHCJadiMMWPpFP-rKlI55vWVnwOqiM2TtVlEQ",
+          "mode": "list",
+          "cachedResultName": "Salinan dari n8n 1 adit",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fDalRFCHCJadiMMWPpFP-rKlI55vWVnwOqiM2TtVlEQ/edit?usp=drivesdk"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "gid=0",
+          "mode": "list",
+          "cachedResultName": "Sheet1",
+          "cachedResultUrl": "https://docs.google.com/spreadsheets/d/1fDalRFCHCJadiMMWPpFP-rKlI55vWVnwOqiM2TtVlEQ/edit#gid=0"
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.googleSheetsTool",
+      "typeVersion": 4.7,
+      "position": [
+        288,
+        192
+      ],
+      "id": "c2a724de-6d78-4904-bf0a-03c5fe00491e",
+      "name": "Get row(s) in sheet in Google Sheets",
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "Va29wlrUmtr12AdL",
+          "name": "Google Sheets account"
+        }
+      }
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Groq Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Get row(s) in sheet in Google Sheets": {
+      "ai_tool": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "b09ddc6e-6767-47b6-917a-0254620daeef",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4707b738fc0a24edb0a58c2fe654e64b148b6f8ae305b87609f54c919ab3bbac"
+  },
+  "nodeGroups": [],
+  "id": "9eru8KSTz1PHebBM",
+  "tags": []
+}
